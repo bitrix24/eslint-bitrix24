@@ -1,6 +1,6 @@
 {
 	"name": "@bitrix24/oxlint-config-bitrix24-mobile",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "Shareable oxlint config for the Bitrix24 Mobile (JaNative) JavaScript style guide",
 	"type": "module",
 	"main": "./index.js",
@@ -33,8 +33,8 @@
 		"node": ">=22.18.0"
 	},
 	"peerDependencies": {
-		"@bitrix24/oxlint-config-bitrix24": "^0.1.0",
-		"oxlint": "1.87.0"
+		"@bitrix24/oxlint-config-bitrix24": "^0.1.3",
+		"oxlint": ">=1.87.0 <2"
 	},
 	"dependencies": {
 		"@bitrix24/eslint-plugin-bitrix24-janative": "^1.1.1"
@@ -42,6 +42,6 @@
 	"devDependencies": {
 		"@bitrix24/oxlint-config-bitrix24": "file:../oxlint-config-bitrix24",
 		"mocha": "12.0.3",
-		"oxlint": "1.87.0"
+		"oxlint": "1.97.0"
 	}
 }
