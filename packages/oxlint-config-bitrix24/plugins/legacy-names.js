@@ -14,6 +14,10 @@
 // same context object to `create` for every file a thread lints, and rules written for
 // ESLint cache per-file data by context: eslint-plugin-vue keeps the `@vue/component`
 // comments of a file in a WeakMap keyed by it, so they leaked into the next file.
+// Its source code has a `getNodeByRangeIndex()` that works around an oxlint bug
+// (see source-code.js).
+
+import { withSafeSourceCode } from './source-code.js';
 
 const DIRECTIVE = /^\s*(eslint-disable-next-line|eslint-disable-line|eslint-disable|eslint-enable)(?:\s+([\s\S]*))?$/;
 
@@ -164,6 +168,16 @@ function perFileContext(context, report)
 			if (property === 'report' && report)
 			{
 				return report;
+			}
+
+			if (property === 'sourceCode')
+			{
+				return withSafeSourceCode(context.sourceCode);
+			}
+
+			if (property === 'getSourceCode')
+			{
+				return () => withSafeSourceCode(context.sourceCode);
 			}
 
 			const value = Reflect.get(context, property, context);
