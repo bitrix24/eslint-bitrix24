@@ -54,7 +54,7 @@ export default [
 ### oxlint
 
 ```bash
-npm install --save-dev oxlint@1.87.0 @bitrix24/oxlint-config-bitrix24 @bitrix24/oxlint-config-bitrix24-mobile
+npm install --save-dev oxlint @bitrix24/oxlint-config-bitrix24 @bitrix24/oxlint-config-bitrix24-mobile
 ```
 
 `oxlint.config.ts`:

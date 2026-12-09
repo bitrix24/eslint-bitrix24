@@ -146,6 +146,12 @@ describe('preset', () => {
 			assert.ok(!codes.has('import(no-empty-named-blocks)'), [...codes].join(', '));
 		});
 
+		it('runs JS plugins inside declare module blocks', () => {
+			// oxlint 1.97.0 fails there in getNodeByRangeIndex(), which @stylistic rules call
+			const codes = codesOf('ext/src/ambient.d.ts');
+			assert.ok(codes.has('@stylistic(object-curly-spacing)'), [...codes].join(', '));
+		});
+
 		it('applies the TypeScript override', () => {
 			const codes = codesOf('ext/src/typed.ts');
 			assert.ok(!codes.has('eslint(no-undef)'));

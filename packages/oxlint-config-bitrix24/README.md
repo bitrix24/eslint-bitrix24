@@ -6,10 +6,12 @@ It is the oxlint counterpart of [@bitrix24/eslint-config-bitrix24](../eslint-con
 ## Installation
 
 ```bash
-npm install --save-dev oxlint@1.87.0 @bitrix24/oxlint-config-bitrix24
+npm install --save-dev oxlint @bitrix24/oxlint-config-bitrix24
 ```
 
-oxlint is pinned to an exact version: JS plugins are in alpha and do not follow semver.
+The config works with oxlint 1.87.0 and later 1.x versions and is tested against the version in
+`devDependencies`. JS plugins are in alpha and do not follow semver, so pin oxlint to an exact
+version in your project and update it deliberately.
 
 ## Usage
 
